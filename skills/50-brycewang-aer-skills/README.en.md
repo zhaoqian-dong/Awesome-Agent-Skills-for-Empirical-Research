@@ -139,6 +139,28 @@ Use aer-workflow to tell me which skill I should use next for this manuscript.
 
 For longer install instructions see [docs/installation-claude.md](docs/installation-claude.md) and [docs/installation-codex.md](docs/installation-codex.md).
 
+### Run the Estimates with StatsPAI
+
+The optional [`aer-statspai`](skills/aer-statspai/SKILL.md) skill walks an agent through estimation and the robustness audit with StatsPAI. You can also call it yourself. [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) is an open-source Python library for causal inference and econometrics from the same team at Stanford REAP. Install it with `pip install statspai`.
+
+| What you need | Functions | Runnable example |
+|---|---|---|
+| Staggered timing, where TWFE can be biased | `sp.callaway_santanna` · `sp.bacon_decomposition` · `sp.honest_did` | [Staggered DiD](https://brycewang-stanford.github.io/StatsPAI/tasks/staggered-did-python-packages/) |
+| Instruments and weak-instrument inference | `sp.ivreg` · `sp.effective_f_test` · `sp.anderson_rubin_ci` | [IV / 2SLS](https://brycewang-stanford.github.io/StatsPAI/tasks/iv-2sls/) |
+| Regression discontinuity and manipulation tests | `sp.rdrobust` · `sp.rddensity` | [Regression discontinuity](https://brycewang-stanford.github.io/StatsPAI/tasks/regression-discontinuity/) |
+| One or a few treated units | `sp.synth` · `sp.sdid` | [Synthetic control](https://brycewang-stanford.github.io/StatsPAI/tasks/synthetic-control/) |
+| Many controls, handled with double ML | `sp.dml` · `sp.dml_sensitivity` | [Double machine learning](https://brycewang-stanford.github.io/StatsPAI/tasks/double-machine-learning/) |
+| Multi-column tables in Word, Excel or LaTeX | `sp.regtable` | [Regression tables](https://brycewang-stanford.github.io/StatsPAI/tasks/regression-tables/) |
+
+To let an agent run it, install the plugin in Claude Code:
+
+```bash
+/plugin marketplace add brycewang-stanford/statspai-plugin
+/plugin install statspai@statspai
+```
+
+Before a number goes into the paper, `sp.parity_status("function_name")` tells you whether that function has been compared with R or Stata.
+
 ---
 
 ## Default Workflow
@@ -474,3 +496,13 @@ Skill architecture inspired by [Boom5426/Nature-Paper-Skills](https://github.com
 ## License
 
 [MIT](LICENSE).
+
+<!-- BEGIN statspai-ecosystem (generated from brycewang-stanford/ecosystem.json) -->
+
+## StatsPAI ecosystem
+
+- **Library.** [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (causal inference and econometrics in Python, checked against R and Stata)
+- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (Causal Inference with AI Agents, an online book in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (econometrics textbooks redone in Python and checked against Stata, number by number) · [p-hacking-lab](https://github.com/brycewang-stanford/p-hacking-lab) (measures specification search by coding agents)
+- **Skills and workflows.** [Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) (agent skills for empirical research) · [Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) (journal-specific skill packs) · [Free-Research-Crew](https://github.com/brycewang-stanford/Free-Research-Crew) (a crew of RA agents, you stay the PI) · [Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) (staged workflow from idea to draft)
+
+<!-- END statspai-ecosystem -->
